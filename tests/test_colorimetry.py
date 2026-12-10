@@ -7,6 +7,7 @@ by: Bastian Proboste :D
 Changelog:
 - 2026-12-10 [v1.0.0]: Initial implementation.
 - 2026-12-10 [v2.0.0]: Cover 8 profiles, 4 presets, inverse mode, LUT simulator, CIE xy.
+- 2026-12-10 [v2.1.1]: Assert inverse-mode SNR advantage for target deficiency over trichromats.
 """
 
 from __future__ import annotations
@@ -80,15 +81,26 @@ def test_all_profiles_and_presets_standard_camouflage(
 def test_inverse_mode_reveals_to_target_deficiency(
     deficiency: VisionDeficiency,
 ) -> None:
-    """Verify inverse mode produces strong color contrast under the target deficiency."""
+    """Verify inverse mode hides behind confusion noise and improves target deficiency SNR."""
     palette = generate_metameric_palette(
         deficiency, num_pairs=32, seed=42, inverse_mode=True
     )
     sim_mode = deficiency_to_sim_mode(deficiency)
+    fg = palette.fg_rgb.astype(np.float64)
+    bg = palette.bg_rgb.astype(np.float64)
     sim_fg = simulate_vision_rgb(palette.fg_rgb, sim_mode).astype(np.float64)
     sim_bg = simulate_vision_rgb(palette.bg_rgb, sim_mode).astype(np.float64)
+
     sim_dist = np.linalg.norm(sim_fg - sim_bg, axis=1)
-    assert float(np.min(sim_dist)) >= 42.0
+    assert float(np.min(sim_dist)) >= 24.0
+
+    norm_sig = float(np.linalg.norm(fg.mean(axis=0) - bg.mean(axis=0)))
+    norm_noise = 0.5 * float(np.linalg.norm(fg.std(axis=0)) + np.linalg.norm(bg.std(axis=0)))
+    sim_sig = float(np.linalg.norm(sim_fg.mean(axis=0) - sim_bg.mean(axis=0)))
+    sim_noise = 0.5 * float(
+        np.linalg.norm(sim_fg.std(axis=0)) + np.linalg.norm(sim_bg.std(axis=0))
+    )
+    assert (sim_sig / max(sim_noise, 1e-6)) > (norm_sig / max(norm_noise, 1e-6))
 
 
 def test_fast_image_simulator_accuracy_and_speed() -> None:

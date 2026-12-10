@@ -7,6 +7,7 @@ by: Bastian Proboste :D
 Changelog:
 - 2026-12-10 [v1.0.0]: Initial implementation.
 - 2026-12-10 [v2.0.0]: Add 8 profiles, 4 presets, inverse mode, LUT simulator, CIE xy.
+- 2026-12-10 [v2.1.1]: Recalibrate inverse-mode bimodal confusion noise for stronger camo.
 """
 
 from __future__ import annotations
@@ -400,17 +401,27 @@ def generate_metameric_palette(
         base = _sample_anchor_rgb(deficiency, preset, rng, lum_target)
 
         if inverse_mode:
-            orth_step = rng.uniform(0.11, 0.22)
+            orth_step = rng.uniform(0.055, 0.095)
             base_fg = base + orth_step * orth_vec
             base_bg = base - orth_step * orth_vec
             fg_lo, fg_hi = _ray_gamut_bounds(base_fg, confusion_vec)
             bg_lo, bg_hi = _ray_gamut_bounds(base_bg, confusion_vec)
-            if fg_hi - fg_lo < 0.05 or bg_hi - bg_lo < 0.05:
+            if fg_hi - fg_lo < 0.06 or bg_hi - bg_lo < 0.06:
                 continue
 
-            # Mask silhouette from trichromats with independent confusion-axis noise.
-            t_fg = fg_lo + rng.uniform(0.05, 0.95) * (fg_hi - fg_lo)
-            t_bg = bg_lo + rng.uniform(0.05, 0.95) * (bg_hi - bg_lo)
+            # Sample bimodal confusion-axis extremes so chromatic noise masks the subtle cue.
+            fg_frac = (
+                rng.uniform(0.02, 0.16)
+                if rng.random() < 0.5
+                else rng.uniform(0.84, 0.98)
+            )
+            bg_frac = (
+                rng.uniform(0.02, 0.16)
+                if rng.random() < 0.5
+                else rng.uniform(0.84, 0.98)
+            )
+            t_fg = fg_lo + fg_frac * (fg_hi - fg_lo)
+            t_bg = bg_lo + bg_frac * (bg_hi - bg_lo)
             lin_fg = base_fg + t_fg * confusion_vec
             lin_bg = base_bg + t_bg * confusion_vec
 
@@ -422,7 +433,7 @@ def generate_metameric_palette(
             sim_dist = float(
                 np.linalg.norm(sim_pair[0].astype(np.float64) - sim_pair[1].astype(np.float64))
             )
-            if sim_dist < 42.0:
+            if sim_dist < 24.0:
                 continue
 
             sim_lin = srgb_to_linear(sim_pair.astype(np.float64) / 255.0)

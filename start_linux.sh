@@ -29,3 +29,4 @@ fi
 
 echo "Launching Ishihara Video Converter ..."
 exec .venv/bin/python main.py
+
