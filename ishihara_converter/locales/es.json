@@ -1,0 +1,131 @@
+{
+  "app": {
+    "title": "Ishihara Video Converter",
+    "subtitle": "Codificador cinético de placas Ishihara y simulador clínico de daltonismo"
+  },
+  "tabs": {
+    "encoder": "Codificador Ishihara",
+    "simulator": "Simulador de Daltonismo"
+  },
+  "preview": {
+    "title": "Previsualización en tiempo real",
+    "empty_title": "Sin video cargado",
+    "empty_hint": "Selecciona un archivo .mp4, .mov, .avi o .mkv para generar la placa Ishihara cinética.",
+    "scrubber": "Instante",
+    "simulate_toggle": "Simular visión seleccionada",
+    "export_static": "Exportar placa estática",
+    "meta_dots": "{count} puntos",
+    "meta_size": "{size}x{size} px",
+    "meta_video": "{fps:.2f} FPS · {duration:.2f}s"
+  },
+  "sections": {
+    "presets": "Presets de configuración",
+    "input": "Video de entrada",
+    "trim": "Recorte temporal",
+    "deficiency": "Visión cromática y máscara",
+    "granularity": "Granularidad y movimiento",
+    "export": "Exportación de video"
+  },
+  "controls": {
+    "save_preset": "Guardar preset",
+    "load_preset": "Cargar preset",
+    "no_file": "Ningún archivo seleccionado",
+    "browse": "Examinar...",
+    "start_time": "Inicio (s)",
+    "end_time": "Fin (s)",
+    "deficiency_label": "Perfil visual objetivo",
+    "palette_preset_label": "Paleta calibrada",
+    "inverse_mode": "Modo inverso (camuflaje tricrómata)",
+    "threshold_label": "Umbral de luminancia",
+    "auto_threshold": "Auto (Otsu)",
+    "dithering": "Tramado (dithering en medios tonos)",
+    "invert_mask": "Invertir figura/fondo",
+    "min_radius": "Radio mínimo (px)",
+    "max_radius": "Radio máximo (px)",
+    "density": "Densidad de empaquetado",
+    "jitter": "Jitter / Micro-vibración",
+    "seed": "Semilla",
+    "randomize_seed": "Aleatoria",
+    "background": "Fondo exterior",
+    "keep_audio": "Conservar audio original",
+    "audio_gif_note": "Audio desactivado automáticamente para formato GIF.",
+    "showcase_mode": "Modo Showcase Técnico (PiP + HUD)",
+    "showcase_pip_label": "Simulación PiP Showcase",
+    "output_format": "Formato de salida",
+    "output_size": "Resolución cuadrada",
+    "render_btn": "Renderizar video",
+    "cancel_btn": "Cancelar"
+  },
+  "categories": {
+    "anomalous_trichromacy": "Tricromacia anómala",
+    "dichromatic": "Visión dicromática",
+    "monochromatic": "Visión monocromática"
+  },
+  "deficiencies": {
+    "normal": "Visión normal",
+    "protanomaly": "Débil al rojo / Protanomalía",
+    "deuteranomaly": "Débil al verde / Deuteranomalía",
+    "tritanomaly": "Débil al azul / Tritanomalía",
+    "protanopia": "Ciego al rojo / Protanopía",
+    "deuteranopia": "Ciego al verde / Deuteranopía",
+    "tritanopia": "Ciego al azul / Tritanopía",
+    "achromatopsia": "Monocromacia / Acromatopsia",
+    "blue_cone_monochromacy": "Monocromacia de conos azules"
+  },
+  "palettes": {
+    "classic_medical": "Médico clásico",
+    "high_contrast": "Alto contraste",
+    "pastel": "Pastel",
+    "cyberpunk": "Cyberpunk"
+  },
+  "backgrounds": {
+    "black": "Negro (#000000)",
+    "white": "Blanco (#FFFFFF)",
+    "transparent": "Transparente (WebM/GIF)"
+  },
+  "formats": {
+    "mp4": "MP4 (H.264)",
+    "webm": "WebM (VP9)",
+    "gif": "GIF animado"
+  },
+  "simulator": {
+    "load_image": "Cargar imagen...",
+    "save_image": "Guardar imagen simulada",
+    "view_side_by_side": "Lado a lado",
+    "view_split": "Vista dividida",
+    "original_label": "Original",
+    "simulated_label": "Simulada",
+    "empty_title": "Sin imagen cargada",
+    "empty_hint": "Carga una imagen .png, .jpg, .jpeg o .webp y selecciona cualquier perfil clínico para simular al instante.",
+    "latency_badge": "{ms:.1f} ms",
+    "sidebar_title": "Perfiles clínicos de visión",
+    "split_hint": "Arrastra el divisor horizontalmente"
+  },
+  "status": {
+    "ready": "Listo",
+    "loaded": "Cargado: {name} ({width}x{height}, {fps:.2f} FPS, {duration:.2f}s)",
+    "rendering": "Renderizando {current}/{total} cuadros ({pct}%) · {elapsed:.1f}s",
+    "finalizing": "Finalizando codificación FFmpeg...",
+    "done": "Exportación completada: {path}",
+    "cancelled": "Exportación cancelada por el usuario.",
+    "preset_saved": "Preset guardado: {name}",
+    "preset_loaded": "Preset cargado: {name}",
+    "static_saved": "Placa estática guardada: {name}",
+    "image_saved": "Imagen simulada guardada: {name}",
+    "error": "Error: {message}"
+  },
+  "dialogs": {
+    "select_video_title": "Seleccionar video de entrada",
+    "save_video_title": "Guardar video Ishihara",
+    "save_static_title": "Exportar placa Ishihara estática",
+    "save_preset_title": "Guardar preset de configuración",
+    "load_preset_title": "Cargar preset de configuración",
+    "select_image_title": "Seleccionar imagen a simular",
+    "save_image_title": "Guardar imagen simulada",
+    "validation_title": "Parámetros inválidos",
+    "export_error_title": "Error de exportación",
+    "export_success_title": "Exportación completada",
+    "export_success_body": "El video Ishihara se guardó correctamente en:\n{path}",
+    "mp4_transparent_warning": "El formato MP4 no soporta canal alfa; se usará fondo negro sólido."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "app": {
+    "title": "Ishihara Video Converter",
+    "subtitle": "Kinetic Ishihara plate encoder & clinical color vision simulator"
+  },
+  "tabs": {
+    "encoder": "Ishihara Video Encoder",
+    "simulator": "Colorblindness Image Simulator"
+  },
+  "preview": {
+    "title": "Real-time Plate Preview",
+    "empty_title": "No video loaded",
+    "empty_hint": "Select an .mp4, .mov, .avi, or .mkv file to generate the kinetic Ishihara plate.",
+    "scrubber": "Timestamp",
+    "simulate_toggle": "Simulate Selected Vision",
+    "export_static": "Export Static Plate",
+    "meta_dots": "{count} dots",
+    "meta_size": "{size}x{size} px",
+    "meta_video": "{fps:.2f} FPS · {duration:.2f}s"
+  },
+  "sections": {
+    "presets": "Configuration Presets",
+    "input": "Input Video",
+    "trim": "Time Trim",
+    "deficiency": "Color Vision & Mask",
+    "granularity": "Granularity & Motion",
+    "export": "Video Export"
+  },
+  "controls": {
+    "save_preset": "Save Preset",
+    "load_preset": "Load Preset",
+    "no_file": "No file selected",
+    "browse": "Browse...",
+    "start_time": "Start (s)",
+    "end_time": "End (s)",
+    "deficiency_label": "Target vision profile",
+    "palette_preset_label": "Calibrated palette",
+    "inverse_mode": "Inverse Mode (Trichromat Camouflage)",
+    "threshold_label": "Luminance threshold",
+    "auto_threshold": "Auto (Otsu)",
+    "dithering": "Dithering (Mid-tone stippling)",
+    "invert_mask": "Invert figure/background",
+    "min_radius": "Minimum radius (px)",
+    "max_radius": "Maximum radius (px)",
+    "density": "Packing density",
+    "jitter": "Jitter / Micro-vibration",
+    "seed": "Seed",
+    "randomize_seed": "Randomize",
+    "background": "Outer background",
+    "keep_audio": "Keep original audio",
+    "audio_gif_note": "Audio is automatically disabled for GIF output.",
+    "showcase_mode": "Technical Showcase Mode (PiP + HUD)",
+    "showcase_pip_label": "Showcase PiP simulation",
+    "output_format": "Output format",
+    "output_size": "Square resolution",
+    "render_btn": "Render Video",
+    "cancel_btn": "Cancel"
+  },
+  "categories": {
+    "anomalous_trichromacy": "Anomalous Trichromacy",
+    "dichromatic": "Dichromatic View",
+    "monochromatic": "Monochromatic View"
+  },
+  "deficiencies": {
+    "normal": "Normal Vision",
+    "protanomaly": "Red-Weak / Protanomaly",
+    "deuteranomaly": "Green-Weak / Deuteranomaly",
+    "tritanomaly": "Blue-Weak / Tritanomaly",
+    "protanopia": "Red-Blind / Protanopia",
+    "deuteranopia": "Green-Blind / Deuteranopia",
+    "tritanopia": "Blue-Blind / Tritanopia",
+    "achromatopsia": "Monochromacy / Achromatopsia",
+    "blue_cone_monochromacy": "Blue Cone Monochromacy"
+  },
+  "palettes": {
+    "classic_medical": "Classic Medical",
+    "high_contrast": "High-Contrast",
+    "pastel": "Pastel",
+    "cyberpunk": "Cyberpunk"
+  },
+  "backgrounds": {
+    "black": "Black (#000000)",
+    "white": "White (#FFFFFF)",
+    "transparent": "Transparent (WebM/GIF)"
+  },
+  "formats": {
+    "mp4": "MP4 (H.264)",
+    "webm": "WebM (VP9)",
+    "gif": "Animated GIF"
+  },
+  "simulator": {
+    "load_image": "Load Image...",
+    "save_image": "Save Simulated Image",
+    "view_side_by_side": "Side-by-Side",
+    "view_split": "Split View",
+    "original_label": "Original",
+    "simulated_label": "Simulated",
+    "empty_title": "No image loaded",
+    "empty_hint": "Load a .png, .jpg, .jpeg, or .webp image, then click any clinical profile for instant hot-swap simulation.",
+    "latency_badge": "{ms:.1f} ms",
+    "sidebar_title": "Clinical Vision Profiles",
+    "split_hint": "Drag divider horizontally"
+  },
+  "status": {
+    "ready": "Ready",
+    "loaded": "Loaded: {name} ({width}x{height}, {fps:.2f} FPS, {duration:.2f}s)",
+    "rendering": "Rendering {current}/{total} frames ({pct}%) · {elapsed:.1f}s",
+    "finalizing": "Finalizing FFmpeg encoding...",
+    "done": "Export completed: {path}",
+    "cancelled": "Export cancelled by user.",
+    "preset_saved": "Preset saved: {name}",
+    "preset_loaded": "Preset loaded: {name}",
+    "static_saved": "Static plate saved: {name}",
+    "image_saved": "Simulated image saved: {name}",
+    "error": "Error: {message}"
+  },
+  "dialogs": {
+    "select_video_title": "Select input video",
+    "save_video_title": "Save Ishihara video",
+    "save_static_title": "Export Static Ishihara Plate",
+    "save_preset_title": "Save Configuration Preset",
+    "load_preset_title": "Load Configuration Preset",
+    "select_image_title": "Select image to simulate",
+    "save_image_title": "Save simulated image",
+    "validation_title": "Invalid parameters",
+    "export_error_title": "Export error",
+    "export_success_title": "Export completed",
+    "export_success_body": "The Ishihara video was saved to:\n{path}",
+    "mp4_transparent_warning": "MP4 does not support alpha transparency; a solid black background will be used."
+  }
+}
